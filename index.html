@@ -4,6 +4,35 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-i18n="page_title">سوريا — الموقع الرسمي التعريفي | Syria</title>
+<meta name="description" content="موقع تعريفي بسوريا، قلب الشرق القديم ومهد الحضارة وعقدة طرق العالم: الجغرافيا والمحافظات الأربع عشرة والتاريخ والتراث والثقافة في رحلة واحدة عبر الزمن.">
+<link rel="canonical" href="https://mo3taz-talalini.github.io/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="سوريا — Syria">
+<meta property="og:url" content="https://mo3taz-talalini.github.io/">
+<meta property="og:title" content="سوريا — الموقع التعريفي | Syria">
+<meta property="og:description" content="موقع تعريفي بسوريا، قلب الشرق القديم ومهد الحضارة وعقدة طرق العالم: الجغرافيا والمحافظات الأربع عشرة والتاريخ والتراث والثقافة في رحلة واحدة عبر الزمن.">
+<meta property="og:image" content="https://mo3taz-talalini.github.io/syria-hero-poster.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="صورة الغلاف لموقع سوريا التعريفي">
+<meta property="og:locale" content="ar_SY">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="سوريا — الموقع التعريفي | Syria">
+<meta name="twitter:description" content="موقع تعريفي بسوريا، قلب الشرق القديم ومهد الحضارة وعقدة طرق العالم: الجغرافيا والمحافظات الأربع عشرة والتاريخ والتراث والثقافة في رحلة واحدة عبر الزمن.">
+<meta name="twitter:image" content="https://mo3taz-talalini.github.io/syria-hero-poster.jpg">
+<meta name="twitter:image:alt" content="صورة الغلاف لموقع سوريا التعريفي">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230E0C08'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23C9A84C' stroke-width='3'/%3E%3Cpath d='M32 18 46 32 32 46 18 32Z' fill='%23C9A84C'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="https://mo3taz-talalini.github.io/syria-hero-poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Kufi+Arabic:wght@300;400;600;800&family=Cinzel:wght@400;600;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
@@ -625,7 +654,8 @@ html.hero-film-refused .hero-bg::before { display: block; }
     max-height: 0;
     overflow: hidden;
     opacity: 0;
-    transition: max-height 0.35s ease, opacity 0.3s ease;
+    visibility: hidden; /* closed menu must not be keyboard-focusable */
+    transition: max-height 0.35s ease, opacity 0.3s ease, visibility 0.3s;
     z-index: 999;
     gap: 0;
   }
@@ -633,6 +663,7 @@ html.hero-film-refused .hero-bg::before { display: block; }
     max-height: 80vh;
     overflow-y: auto;
     opacity: 1;
+    visibility: visible;
   }
   .nav-links li { width: 100%; }
   .nav-links li a {
@@ -1211,7 +1242,7 @@ footer {
   letter-spacing: 0.2em;
 }
 
-.footer-credit span { color: var(--gold-dark); }
+.footer-credit span { color: #A8821F; }
 
 /* Geo stats */
 .geo-stats {
@@ -1446,7 +1477,51 @@ body.ltr .hero-eyebrow {
   .hero-eyebrow { margin-bottom: 1rem; }
 }
 
+
+/* ─── ARABIC TRACKING FIX ───
+   Arabic is a joined script: positive letter-spacing pulls the letters apart
+   and the word stops reading as one shape. These rules carried Latin tracking
+   on elements whose text is Arabic. Latin-mode values are untouched. */
+html[lang="ar"] .hero-eyebrow,
+html[lang="ar"] .hero-subtitle,
+html[lang="ar"] .hero-cta,
+html[lang="ar"] .hero-designer,
+html[lang="ar"] .scroll-indicator span,
+html[lang="ar"] .gov-detail-label,
+html[lang="ar"] .timeline-year,
+html[lang="ar"] .data-table th,
+html[lang="ar"] .diplo-section-count,
+html[lang="ar"] .rel-badge,
+html[lang="ar"] .fact-box-label,
+html[lang="ar"] .claim-type,
+html[lang="ar"] .confidence,
+html[lang="ar"] .status-tag,
+html[lang="ar"] .neutral-badge { letter-spacing: normal; }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://mo3taz-talalini.github.io/#organization",
+      "name": "سوريا — Syria",
+      "url": "https://mo3taz-talalini.github.io/",
+      "logo": "https://mo3taz-talalini.github.io/syria-hero-poster.jpg"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mo3taz-talalini.github.io/#website",
+      "name": "سوريا — Syria",
+      "url": "https://mo3taz-talalini.github.io/",
+      "inLanguage": "ar",
+      "publisher": {
+        "@id": "https://mo3taz-talalini.github.io/#organization"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -1455,7 +1530,7 @@ body.ltr .hero-eyebrow {
 ════════════════════════════════════════ -->
 <nav id="nav">
   <div class="nav-inner">
-    <a class="nav-logo" onclick="showPage('home')">
+    <a class="nav-logo" href="#home" onclick="showPage('home')">
       <div class="flag-wrap"><svg class="flag-svg" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="علم سوريا" data-i18n-aria="flag_aria_label"><rect width="300" height="66.667" y="0" fill="#007A3D"/><rect width="300" height="66.667" y="66.667" fill="#FFFFFF"/><rect width="300" height="66.667" y="133.333" fill="#000000"/><polygon points="75,85 78.37,95.36 89.27,95.36 80.45,101.77 83.82,112.14 75,105.73 66.18,112.14 69.55,101.77 60.73,95.36 71.63,95.36" fill="#CE1126"/><polygon points="150,85 153.37,95.36 164.27,95.36 155.45,101.77 158.82,112.14 150,105.73 141.18,112.14 144.55,101.77 135.73,95.36 146.63,95.36" fill="#CE1126"/><polygon points="225,85 228.37,95.36 239.27,95.36 230.45,101.77 233.82,112.14 225,105.73 216.18,112.14 219.55,101.77 210.73,95.36 221.63,95.36" fill="#CE1126"/></svg></div>
       <span data-i18n="hero_title">SYRIA</span>
     </a>
@@ -1463,17 +1538,17 @@ body.ltr .hero-eyebrow {
     <button class="hamburger-btn" id="hamburgerBtn" onclick="toggleMobileNav()" aria-label="Menu" data-i18n-aria="menu_aria_label">☰</button>
 
     <ul class="nav-links" id="navLinks">
-      <li><a onclick="showPage('home')" data-page="home" data-i18n="nav_home">الرئيسية</a></li>
-      <li><a onclick="showPage('geography')" data-page="geography" data-i18n="nav_geo">الجغرافيا</a></li>
-      <li><a onclick="showPage('history')" data-page="history" data-i18n="nav_hist">التاريخ</a></li>
-      <li><a onclick="showPage('sites')" data-page="sites" data-i18n="nav_sites">المواقع الأثرية</a></li>
-      <li><a onclick="showPage('governorates')" data-page="governorates" data-i18n="nav_governorates">المحافظات</a></li>
-      <li><a onclick="showPage('culture')" data-page="culture" data-i18n="nav_culture">الثقافة</a></li>
-      <li><a onclick="showPage('achievements')" data-page="achievements" data-i18n="nav_ach">الإنجازات</a></li>
-      <li><a onclick="showPage('conflict')" data-page="conflict" data-i18n="nav_conflict">الصراع</a></li>
-      <li><a onclick="showPage('figures')" data-page="figures" data-i18n="nav_figures">شخصيات</a></li>
-      <li><a onclick="showPage('diplomacy')" data-page="diplomacy" data-i18n="nav_diplo">الدبلوماسية</a></li>
-      <li><a onclick="showPage('sources')" data-page="sources" data-i18n="nav_sources">المصادر</a></li>
+      <li><a href="#home" onclick="showPage('home')" data-page="home" data-i18n="nav_home">الرئيسية</a></li>
+      <li><a href="#geography" onclick="showPage('geography')" data-page="geography" data-i18n="nav_geo">الجغرافيا</a></li>
+      <li><a href="#history" onclick="showPage('history')" data-page="history" data-i18n="nav_hist">التاريخ</a></li>
+      <li><a href="#sites" onclick="showPage('sites')" data-page="sites" data-i18n="nav_sites">المواقع الأثرية</a></li>
+      <li><a href="#governorates" onclick="showPage('governorates')" data-page="governorates" data-i18n="nav_governorates">المحافظات</a></li>
+      <li><a href="#culture" onclick="showPage('culture')" data-page="culture" data-i18n="nav_culture">الثقافة</a></li>
+      <li><a href="#achievements" onclick="showPage('achievements')" data-page="achievements" data-i18n="nav_ach">الإنجازات</a></li>
+      <li><a href="#conflict" onclick="showPage('conflict')" data-page="conflict" data-i18n="nav_conflict">الصراع</a></li>
+      <li><a href="#figures" onclick="showPage('figures')" data-page="figures" data-i18n="nav_figures">شخصيات</a></li>
+      <li><a href="#diplomacy" onclick="showPage('diplomacy')" data-page="diplomacy" data-i18n="nav_diplo">الدبلوماسية</a></li>
+      <li><a href="#sources" onclick="showPage('sources')" data-page="sources" data-i18n="nav_sources">المصادر</a></li>
     </ul>
 
     <div class="lang-switcher">
@@ -1871,6 +1946,8 @@ body.ltr .hero-eyebrow {
       <div class="section-divider"></div>
       <p class="section-desc" data-i18n="gov_page_desc">من دمشق العريقة إلى سهول الجزيرة، كل محافظة سورية تحمل طابعها الخاص وقصتها الفريدة. اضغط على أي محافظة لتتعرف على معالمها ومأكولاتها وما يميزها.</p>
     </div>
+
+    <p style="margin-block:1.25rem"><a href="/governorates/" style="color:var(--gold-light,#E8C87A);border-bottom:1px solid rgba(201,168,76,.35)">افتح خريطة المحافظات التفاعلية</a></p>
 
     <div id="gov-map"></div>
 
@@ -7357,6 +7434,24 @@ function showPage(id) {
     setTimeout(initGovMap, 200);
   }
 }
+/* توجيه بالـ hash — يعمل فوق showPage دون تعديلها */
+(function () {
+  function openFromHash(fromEvent) {
+    var id = '';
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+    if (!id) { if (!fromEvent) return; id = 'home'; }
+    var page = document.getElementById('page-' + id);
+    if (!page || !page.classList.contains('page')) return;
+    if (page.classList.contains('active')) return;
+    showPage(id);
+  }
+  window.addEventListener('hashchange', function () { openFromHash(true); });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { openFromHash(false); });
+  } else {
+    openFromHash(false);
+  }
+})();
 
 // ── INTERACTIVE DIPLOMACY MAP ──
 function initDiploMap() {
