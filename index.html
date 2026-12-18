@@ -1342,6 +1342,85 @@ footer {
   line-height: 1.95;
   opacity: 0.85;
 }
+/* ─── PHONE LAYOUT (≤640px): one-row nav, lighter film, tighter hero ─── */
+.lang-list {
+  display: flex;
+  gap: 0.25rem;
+}
+
+/* The single language control that replaces the row of seven on phones */
+.lang-toggle {
+  display: none;
+  align-items: center;
+  padding: 0.3rem 0.55rem;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--gold);
+  font-family: inherit;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  border-radius: 3px;
+  cursor: pointer;
+  min-width: 46px;
+  justify-content: center;
+}
+
+.lang-toggle:hover { border-color: var(--gold); }
+
+.lang-toggle::after {
+  content: '';
+  width: 0;
+  height: 0;
+  margin-inline-start: 0.4rem;
+  border-inline-start: 3px solid transparent;
+  border-inline-end: 3px solid transparent;
+  border-top: 4px solid currentColor;
+  opacity: 0.75;
+}
+
+@media (max-width: 640px) {
+  /* Nav: one row tall */
+  #nav { padding: 0 0.75rem; }
+  .nav-inner { height: 64px; gap: 0.5rem; }
+  .lang-switcher { position: relative; flex: 0 0 auto; display: flex; justify-content: flex-end; }
+  .lang-toggle { display: inline-flex; }
+  .lang-switcher .lang-list { display: none; }
+  .lang-switcher.open .lang-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    position: absolute;
+    top: calc(100% + 10px);
+    inset-inline-end: 0;
+    min-width: 150px;
+    padding: 8px;
+    background: var(--dark);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.65);
+    z-index: 1002;
+  }
+  .lang-switcher.open .lang-btn { padding: 0.4rem 0.5rem; font-size: 0.68rem; }
+
+  /* Hero: title closer to the top, film given more room */
+  #hero-section {
+    min-height: calc(100vh - 64px);
+    justify-content: flex-start;
+    padding: 64px 1.25rem 6rem;
+  }
+  .hero-content .hero-title { margin-bottom: 0.9rem; }
+
+  /* The concentric rings read as a watermark on a narrow screen */
+  .hero-ornament { display: none; }
+
+  /* Lighter scrim: the desktop pocket is too heavy on a phone */
+  .hero-bg::after {
+    background:
+      radial-gradient(ellipse 125% 62% at 50% 27%, rgba(10,8,6,0.72) 0%, rgba(10,8,6,0.44) 55%, rgba(10,8,6,0.05) 100%),
+      linear-gradient(180deg, rgba(10,8,6,0.58) 0%, rgba(10,8,6,0.20) 40%, rgba(10,8,6,0.08) 72%, rgba(10,8,6,0.58) 100%);
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1373,13 +1452,16 @@ footer {
     </ul>
 
     <div class="lang-switcher">
-      <button class="lang-btn active" onclick="setLang('ar')">عر</button>
-      <button class="lang-btn" onclick="setLang('en')">EN</button>
-      <button class="lang-btn" onclick="setLang('fr')">FR</button>
-      <button class="lang-btn" onclick="setLang('de')">DE</button>
-      <button class="lang-btn" onclick="setLang('zh')">中</button>
-      <button class="lang-btn" onclick="setLang('tr')">TR</button>
-      <button class="lang-btn" onclick="setLang('ru')">RU</button>
+      <button class="lang-toggle" aria-haspopup="true" aria-expanded="false">عر</button>
+      <div class="lang-list">
+        <button class="lang-btn active" onclick="setLang('ar')">عر</button>
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" onclick="setLang('fr')">FR</button>
+        <button class="lang-btn" onclick="setLang('de')">DE</button>
+        <button class="lang-btn" onclick="setLang('zh')">中</button>
+        <button class="lang-btn" onclick="setLang('tr')">TR</button>
+        <button class="lang-btn" onclick="setLang('ru')">RU</button>
+      </div>
     </div>
   </div>
 </nav>
@@ -7527,6 +7609,39 @@ document.head.appendChild(style);
     };
     if (reduce.addEventListener) { reduce.addEventListener('change', onChange); }
     else if (reduce.addListener) { reduce.addListener(onChange); }
+  }
+
+  /* Phone language menu: one button that shows the current language */
+  var switcher = document.querySelector('.lang-switcher');
+  var toggle = document.querySelector('.lang-toggle');
+  if (switcher && toggle) {
+    var syncLabel = function () {
+      var active = switcher.querySelector('.lang-btn.active');
+      if (active) { toggle.textContent = active.textContent.trim(); }
+    };
+    var closeMenu = function () {
+      switcher.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    };
+    toggle.addEventListener('click', function () {
+      if (switcher.classList.toggle('open')) {
+        syncLabel();
+        toggle.setAttribute('aria-expanded', 'true');
+      } else {
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+    switcher.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.lang-btn') : null;
+      if (btn) { syncLabel(); closeMenu(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (!switcher.contains(e.target)) { closeMenu(); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { closeMenu(); }
+    });
+    syncLabel();
   }
 })();
 </script>
