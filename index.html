@@ -1382,6 +1382,8 @@ footer {
   /* Nav: one row tall */
   #nav { padding: 0 0.75rem; }
   .nav-inner { height: 64px; gap: 0.5rem; }
+  /* Bar reads as brand plus a pair of controls, not three items spread apart */
+  .nav-logo { margin-inline-end: auto; }
   .lang-switcher { position: relative; flex: 0 0 auto; display: flex; justify-content: flex-end; }
   .lang-toggle { display: inline-flex; }
   .lang-switcher .lang-list { display: none; }
@@ -1402,13 +1404,17 @@ footer {
   }
   .lang-switcher.open .lang-btn { padding: 0.4rem 0.5rem; font-size: 0.68rem; }
 
-  /* Hero: title closer to the top, film given more room */
+  /* Hero: one compact cluster in the optical centre, a touch below true centre */
   #hero-section {
     min-height: calc(100vh - 64px);
-    justify-content: flex-start;
-    padding: 64px 1.25rem 6rem;
+    justify-content: center;
+    padding: 48px 1.25rem 0;
   }
   .hero-content .hero-title { margin-bottom: 0.9rem; }
+  .hero-content .hero-designer { margin-top: 1.6rem; }
+
+  /* Credit: his near-black token is unreadable over the lighter film on a phone */
+  .hero-content .hero-designer span { color: var(--text); }
 
   /* The concentric rings read as a watermark on a narrow screen */
   .hero-ornament { display: none; }
@@ -7641,6 +7647,9 @@ document.head.appendChild(style);
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { closeMenu(); }
     });
+    if (window.MutationObserver) {
+      new MutationObserver(syncLabel).observe(switcher, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    }
     syncLabel();
   }
 })();
