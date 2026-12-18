@@ -204,6 +204,18 @@ body::before {
   object-position: center 45%;
   display: block;
   pointer-events: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Never let a native play button paint over the film (iOS draws one when autoplay is refused) */
+.hero-video::-webkit-media-controls,
+.hero-video::-webkit-media-controls-panel,
+.hero-video::-webkit-media-controls-play-button,
+.hero-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none !important;
+  opacity: 0 !important;
 }
 
 /* Scrim: darkens the film so the hero text keeps its contrast */
@@ -217,16 +229,24 @@ body::before {
     linear-gradient(180deg, rgba(10,8,6,0.78) 0%, rgba(10,8,6,0.30) 24%, rgba(10,8,6,0.34) 62%, rgba(10,8,6,0.92) 100%);
 }
 
+/* Poster still layer: hidden while the film plays, shown when it must not or cannot play */
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("syria-hero-poster.jpg") center 45% / cover no-repeat;
+  display: none;
+}
+
 /* Reduced motion: the film never plays, the poster still carries the hero */
 @media (prefers-reduced-motion: reduce) {
   .hero-video { display: none; }
-  .hero-bg::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: url("syria-hero-poster.jpg") center 45% / cover no-repeat;
-  }
+  .hero-bg::before { display: block; }
 }
+
+/* Playback refused (iOS Low Power Mode and similar): poster still, no film element to draw controls on */
+html.hero-film-refused .hero-video { display: none; }
+html.hero-film-refused .hero-bg::before { display: block; }
 
 /* Geometric ornament */
 .hero-ornament {
@@ -1298,6 +1318,30 @@ footer {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
   .card, .timeline-content, .city-card, .country-card { opacity: 1 !important; transform: none !important; }
 }
+
+/* ─── HERO COMPOSITION (edit): trimmed to one focal point ─── */
+.hero-content .hero-title {
+  margin-bottom: 1.1rem;
+}
+
+/* The single line under the title (same .hero-subtitle element, Arabic copy now) */
+.hero-content .hero-subtitle {
+  font-family: var(--font-ar);
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  letter-spacing: 0;
+  color: var(--gold);
+  opacity: 0.85;
+  margin-bottom: 2.6rem;
+}
+
+/* The old hero description, demoted into the section below the hero */
+.section-header .hero-desc {
+  max-width: 640px;
+  margin: 1.1rem auto 0;
+  font-size: 0.85rem;
+  line-height: 1.95;
+  opacity: 0.85;
+}
 </style>
 </head>
 <body>
@@ -1353,15 +1397,8 @@ footer {
     <div class="hero-ornament"></div>
 
     <div class="hero-content">
-      <div class="hero-flag-wrap"><svg class="flag-svg" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="علم سوريا" data-i18n-aria="flag_aria_label"><rect width="300" height="66.667" y="0" fill="#007A3D"/><rect width="300" height="66.667" y="66.667" fill="#FFFFFF"/><rect width="300" height="66.667" y="133.333" fill="#000000"/><polygon points="75,85 78.37,95.36 89.27,95.36 80.45,101.77 83.82,112.14 75,105.73 66.18,112.14 69.55,101.77 60.73,95.36 71.63,95.36" fill="#CE1126"/><polygon points="150,85 153.37,95.36 164.27,95.36 155.45,101.77 158.82,112.14 150,105.73 141.18,112.14 144.55,101.77 135.73,95.36 146.63,95.36" fill="#CE1126"/><polygon points="225,85 228.37,95.36 239.27,95.36 230.45,101.77 233.82,112.14 225,105.73 216.18,112.14 219.55,101.77 210.73,95.36 221.63,95.36" fill="#CE1126"/></svg></div>
-
-      <p class="hero-eyebrow" data-i18n="hero_eyebrow">الجمهورية العربية السورية</p>
       <h1 class="hero-title" data-i18n="hero_title">سـوريـا</h1>
-      <p class="hero-subtitle">SYRIA — SYRIYA — SYRIE — SYRIEN</p>
-      <p class="hero-desc" data-i18n="hero_desc">
-        قلب الشرق القديم، مهد الحضارة، وعقدة طرق العالم. 
-        موقع توثيقي شامل يُقدّم سوريا بدقة علمية وموثوقية تاريخية.
-      </p>
+      <p class="hero-subtitle" data-i18n="hero_tagline">قلب الشرق القديم</p>
       <button class="hero-cta" onclick="showPage('geography')" data-i18n="hero_cta">
         ◈ استكشف الموقع
       </button>
@@ -1383,6 +1420,10 @@ footer {
       <h2 class="section-title" data-i18n="home_explore_title">أقسام الموقع</h2>
       <div class="section-divider"></div>
       <p class="section-desc" data-i18n="home_explore_desc">موقع موثوق ودقيق يتناول سوريا من جميع جوانبها — التاريخية والجغرافية والثقافية والدبلوماسية</p>
+      <p class="hero-desc" data-i18n="hero_desc">
+        قلب الشرق القديم، مهد الحضارة، وعقدة طرق العالم. 
+        موقع توثيقي شامل يُقدّم سوريا بدقة علمية وموثوقية تاريخية.
+      </p>
     </div>
 
     <div class="grid-3">
@@ -3102,7 +3143,7 @@ const T = {
     nav_home:"الرئيسية", nav_geo:"الجغرافيا", nav_hist:"التاريخ", nav_sites:"المواقع الأثرية",
     nav_cities:"المدن", nav_culture:"الثقافة", nav_ach:"الإنجازات", nav_conflict:"الصراع",
     nav_figures:"شخصيات", nav_diplo:"الدبلوماسية", nav_sources:"المصادر",
-    hero_eyebrow:"الجمهورية العربية السورية", hero_title:"سـوريـا",
+    hero_eyebrow:"الجمهورية العربية السورية", hero_title:"سـوريـا", hero_tagline:"قلب الشرق القديم",
     hero_desc:"قلب الشرق القديم، مهد الحضارة، وعقدة طرق العالم. موقع توثيقي شامل يُقدّم سوريا بدقة علمية وموثوقية تاريخية.",
     hero_cta:"◈ استكشف الموقع", hero_designed:"صُمِّم بواسطة",
     scroll_down:"تمرير",
@@ -3614,7 +3655,7 @@ const T = {
     nav_home:"Home", nav_geo:"Geography", nav_hist:"History", nav_sites:"Archaeological Sites",
     nav_cities:"Cities", nav_culture:"Culture", nav_ach:"Achievements", nav_conflict:"Conflict",
     nav_figures:"Figures", nav_diplo:"Diplomacy", nav_sources:"Sources",
-    hero_eyebrow:"Syrian Arab Republic", hero_title:"SYRIA",
+    hero_eyebrow:"Syrian Arab Republic", hero_title:"SYRIA", hero_tagline:"Heart of the Ancient East",
     hero_desc:"Heart of the ancient East, cradle of civilization, and crossroads of the world. A comprehensive documentary website presenting Syria with scientific accuracy and historical reliability.",
     hero_cta:"◈ Explore the Website", hero_designed:"Designed by",
     scroll_down:"Scroll",
@@ -4131,6 +4172,7 @@ const T = {
     nav_sources: `Sources`,
     hero_eyebrow: `République Arabe Syrienne`,
     hero_title: `SYRIE`,
+    hero_tagline: `Cœur de l'Orient ancien`,
     hero_desc: `Cœur de l'Orient ancien, berceau de la civilisation et carrefour du monde. Un site documentaire complet présentant la Syrie avec rigueur scientifique et fiabilité historique.`,
     hero_cta: `◈ Explorer le site`,
     hero_designed: `Conçu par`,
@@ -4732,6 +4774,7 @@ const T = {
     nav_sources: `Quellen`,
     hero_eyebrow: `Arabische Republik Syrien`,
     hero_title: `SYRIEN`,
+    hero_tagline: `Herz des Alten Orients`,
     hero_desc: `Herz des alten Orients, Wiege der Zivilisation und Kreuzung der Welt. Eine umfassende Dokumentationsseite, die Syrien mit wissenschaftlicher Genauigkeit und historischer Zuverlässigkeit vorstellt.`,
     hero_cta: `◈ Website erkunden`,
     hero_designed: `Gestaltet von`,
@@ -5333,6 +5376,7 @@ const T = {
     nav_sources: `资料来源`,
     hero_eyebrow: `阿拉伯叙利亚共和国`,
     hero_title: `叙利亚`,
+    hero_tagline: `古老东方的心脏`,
     hero_desc: `古老东方的心脏，文明的摇篮，世界的十字路口。这是一个全面的纪实网站，以科学的准确性和历史的可靠性呈现叙利亚。`,
     hero_cta: `◈ 探索网站`,
     hero_designed: `设计者`,
@@ -5934,6 +5978,7 @@ const T = {
     nav_sources: `Kaynaklar`,
     hero_eyebrow: `Suriye Arap Cumhuriyeti`,
     hero_title: `SURİYE`,
+    hero_tagline: `Antik Doğu'nun kalbi`,
     hero_desc: `Antik Doğu'nun kalbi, medeniyetin beşiği ve dünyanın kavşak noktası. Suriye'yi bilimsel doğruluk ve tarihsel güvenilirlikle sunan kapsamlı bir belgesel web sitesi.`,
     hero_cta: `◈ Siteyi Keşfet`,
     hero_designed: `Tasarımcı`,
@@ -6535,6 +6580,7 @@ const T = {
     nav_sources: `Источники`,
     hero_eyebrow: `Сирийская Арабская Республика`,
     hero_title: `СИРИЯ`,
+    hero_tagline: `Сердце древнего Востока`,
     hero_desc: `Сердце древнего Востока, колыбель цивилизации и перекрёсток мира. Всеобъемлющий документальный сайт, представляющий Сирию с научной точностью и исторической достоверностью.`,
     hero_cta: `◈ Исследовать сайт`,
     hero_designed: `Разработано`,
@@ -7422,24 +7468,66 @@ document.head.appendChild(style);
 </script>
 
 <script>
-/* ── Hero film: never play the loop when the visitor prefers reduced motion (added) ── */
+/* ── Hero film: reduced motion, autoplay retry, and a poster fallback when playback is refused (added) ── */
 (function () {
   var film = document.querySelector('.hero-video');
-  if (!film || !window.matchMedia) return;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  function sync() {
-    if (reduce.matches) {
-      film.removeAttribute('autoplay');
-      film.pause();
-      try { film.currentTime = 0; } catch (e) {}
-    } else if (film.paused) {
-      var p = film.play();
-      if (p && p.catch) { p.catch(function () {}); }
+  if (!film) return;
+  var root = document.documentElement;
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+  function still() { root.classList.add('hero-film-refused'); }
+  function filmBack() { root.classList.remove('hero-film-refused'); }
+
+  function verify() {
+    if (reduce && reduce.matches) return;
+    if (film.paused) still();
+  }
+
+  function attempt() {
+    if (reduce && reduce.matches) { still(); return; }
+    var p;
+    try { p = film.play(); } catch (e) { setTimeout(verify, 600); return; }
+    if (p && typeof p.then === 'function') {
+      p.then(filmBack, function () { setTimeout(verify, 600); });
     }
   }
-  sync();
-  if (reduce.addEventListener) { reduce.addEventListener('change', sync); }
-  else if (reduce.addListener) { reduce.addListener(sync); }
+
+  if (reduce && reduce.matches) {
+    film.removeAttribute('autoplay');
+    film.pause();
+    still();
+  } else {
+    attempt();
+    film.addEventListener('loadedmetadata', attempt, { once: true });
+    setTimeout(verify, 1200);
+    setTimeout(verify, 3200);
+    ['touchstart', 'pointerdown', 'click', 'keydown'].forEach(function (type) {
+      document.addEventListener(type, function once() {
+        document.removeEventListener(type, once);
+        if (film.paused) { attempt(); setTimeout(verify, 900); }
+      }, { passive: true });
+    });
+    document.addEventListener('scroll', function () { if (film.paused) attempt(); }, { passive: true });
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && film.paused) attempt();
+    });
+  }
+
+  if (reduce) {
+    var onChange = function () {
+      if (reduce.matches) {
+        film.removeAttribute('autoplay');
+        film.pause();
+        try { film.currentTime = 0; } catch (e) {}
+        still();
+      } else {
+        filmBack();
+        attempt();
+      }
+    };
+    if (reduce.addEventListener) { reduce.addEventListener('change', onChange); }
+    else if (reduce.addListener) { reduce.addListener(onChange); }
+  }
 })();
 </script>
 
